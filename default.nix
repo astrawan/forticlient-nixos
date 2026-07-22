@@ -55,20 +55,21 @@ let
     freetype
     libnotify # fortitray needs libnotify.so.4 — without it the tray crashes and SAML never pops up
     libayatana-appindicator
-    xorg.libX11
-    xorg.libxcb
-    xorg.libX11.dev
-    xorg.libXcomposite
-    xorg.libXcursor
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXi
-    xorg.libXrandr
-    xorg.libXrender
-    xorg.libXScrnSaver
-    xorg.libXtst
-    xorg.libxshmfence
+    libx11
+    libxcb
+    libx11.dev
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxfixes
+    libxi
+    libxrandr
+    libxrender
+    libxscrnsaver
+    libxtst
+    libxshmfence
+    libgbm
   ];
 
   # gnome-keyring package moved out of the `gnome` scope in newer nixpkgs.
