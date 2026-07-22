@@ -55,20 +55,22 @@ let
     freetype
     libnotify # fortitray needs libnotify.so.4 — without it the tray crashes and SAML never pops up
     libayatana-appindicator
-    xorg.libX11
-    xorg.libxcb
-    xorg.libX11.dev
-    xorg.libXcomposite
-    xorg.libXcursor
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXi
-    xorg.libXrandr
-    xorg.libXrender
-    xorg.libXScrnSaver
-    xorg.libXtst
-    xorg.libxshmfence
+    libx11
+    libxcb
+    libx11.dev
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxfixes
+    libxi
+    libxrandr
+    libxrender
+    libxscrnsaver
+    libxtst
+    libxshmfence
+    libgbm
+    nssTools
   ];
 
   # gnome-keyring package moved out of the `gnome` scope in newer nixpkgs.
@@ -201,6 +203,7 @@ in
       # deep-link. NOTE: this writes a global FHS path; on a stock NixOS nothing
       # else owns /usr/bin/xdg-open, but it's a system-wide side-effect.
       "L+ /usr/bin/xdg-open - - - - /run/current-system/sw/bin/xdg-open"
+      "L+ /usr/bin/modutil - - - - ${pkgs.nssTools}/bin/modutil"
     ];
 
     # Route FortiClient's URL schemes to our handler (system-wide default).
